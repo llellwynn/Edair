@@ -1,0 +1,25 @@
+{
+  "name": "Edair",
+  "short_name": "Edair",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#172820",
+  "theme_color": "#283a30",
+  "id": "./",
+  "scope": "./",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
