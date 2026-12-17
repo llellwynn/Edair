@@ -23,6 +23,13 @@ const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID(),esc=s=>Strin
   for(const ys of g.values())for(const y of ys)incoming.set(y,incoming.get(y)+1);
   const ready=[...incoming.keys()].filter(x=>!incoming.get(x));
   for(let i=0;i<ready.length;i++){const x=ready[i];for(const y of g.get(x)){rank.set(y,Math.max(rank.get(y),rank.get(x)+1));incoming.set(y,incoming.get(y)-1);if(!incoming.get(y))ready.push(y)}}
+
+  // Let shorter ancestral branches meet their children instead of pinning
+  // every earliest known ancestor to the top of the tree.
+  for(let i=ready.length-1;i>=0;i--){
+    const x=ready[i],children=g.get(x);
+    if(children.size)rank.set(x,Math.min(...[...children].map(y=>rank.get(y)-1)));
+  }
   const cohorts=new Map();for(const id of ids){const k=group.get(id);if(!cohorts.has(k))cohorts.set(k,[]);cohorts.get(k).push(id)}
   const byRank=new Map();
   for(const [k,members] of cohorts){
