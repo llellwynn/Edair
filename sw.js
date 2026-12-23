@@ -1,4 +1,4 @@
-const CACHE='edair-1.0-pedigree-focus-1';
+const CACHE='edair-1.1-branches-20261223';
 const FILES=['./','./index.html','./manifest.json','./edair-logo.webp','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('edair-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
